@@ -1,0 +1,279 @@
+/* ---------------- Caso de estudio ---------------- */
+
+.featured {
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--text);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.grade strong {
+  color: var(--text);
+  font-variation-settings: 'wdth' var(--wdth-narrow);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.featuredTitle {
+  max-width: 22ch;
+  margin-top: var(--s-5);
+  font-size: clamp(var(--fs-lg), 3.4vw, var(--fs-2xl));
+  font-variation-settings: 'wdth' var(--wdth-wide);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.summary {
+  max-width: var(--measure);
+  margin-top: var(--s-5);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.subhead {
+  margin-bottom: var(--s-3);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.body {
+  max-width: var(--measure);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--gutter);
+  margin-top: var(--s-8);
+}
+
+.block {
+  margin-top: var(--s-8);
+}
+
+/* Pasos del pipeline: secuencia real, por eso van numerados. */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.step {
+  position: relative;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.stepNumber {
+  display: block;
+  margin-bottom: var(--s-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-variation-settings: 'wdth' var(--wdth-narrow);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTitle {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.stepDetail {
+  margin-top: var(--s-2);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-7) var(--s-8);
+  margin-top: var(--s-8);
+}
+
+.aside {
+  display: grid;
+  align-content: start;
+  gap: var(--s-6);
+}
+
+/* Tabla de validación */
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.caption {
+  margin-bottom: var(--s-3);
+  color: var(--text);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--s-3) var(--s-4) var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.table thead th {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border-bottom-color: var(--line-strong);
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table .num {
+  padding-right: 0;
+  padding-left: var(--s-4);
+  text-align: right;
+  font-variation-settings: 'wdth' var(--wdth-narrow);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.stack li {
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  font-size: var(--fs-xs);
+  font-variation-settings: 'wdth' var(--wdth-narrow);
+  font-weight: 550;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* ---------------- Lista de proyectos ---------------- */
+
+.list {
+  margin-top: var(--s-8);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-4) var(--gutter);
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+
+.rowTitle {
+  font-size: var(--fs-md);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rowContext {
+  margin-top: var(--s-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.rowBody {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* ---------------- Próximos proyectos ---------------- */
+
+.upcoming {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: 1px dashed var(--line-strong);
+  color: var(--muted);
+}
+
+.upcomingDot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  transform: translateY(-0.1em);
+}
+
+.upcomingLabel {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .pipeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    column-gap: var(--s-3);
+    padding-block: var(--s-4);
+  }
+
+  .stepNumber {
+    grid-row: span 2;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .stepDetail {
+    grid-column: 2;
+  }
+
+  .closing {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .columns,
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .columns,
+  .block,
+  .closing {
+    margin-top: var(--s-7);
+  }
+
+  .summary {
+    font-size: var(--fs-base);
+  }
+}
