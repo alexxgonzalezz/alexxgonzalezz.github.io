@@ -23,11 +23,13 @@
   color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
-  transform: translateY(-200%);
+  transform: translateY(-300%);
+  opacity: 0;
 }
 
 .skip:focus {
   transform: none;
+  opacity: 1;
 }
 
 .bar {

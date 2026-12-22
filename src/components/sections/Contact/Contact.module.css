@@ -6,7 +6,7 @@
 }
 
 .email {
-  font-size: clamp(var(--fs-lg), 4vw, var(--fs-2xl));
+  font-size: clamp(var(--fs-md), 3.2vw, 2.75rem);
   font-variation-settings: 'wdth' var(--wdth-wide);
   font-weight: 700;
   line-height: 1.1;

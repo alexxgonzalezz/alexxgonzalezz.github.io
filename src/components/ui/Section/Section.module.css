@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--s-10);
+  padding-block: var(--s-9);
 }
 
 .header {
@@ -24,7 +24,7 @@
 
 @media (max-width: 760px) {
   .section {
-    padding-block: var(--s-8) var(--s-8);
+    padding-block: var(--s-8);
   }
 
   .header {
