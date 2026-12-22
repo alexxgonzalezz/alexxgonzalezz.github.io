@@ -1,0 +1,68 @@
+// Interface strings in English.
+
+export const en = {
+  skipLink: 'Skip to content',
+  externalHint: '(opens in a new tab)',
+
+  nav: {
+    label: 'Main navigation',
+    home: 'Home',
+    stack: 'Stack',
+    projects: 'Projects',
+    about: 'About',
+    contact: 'Contact',
+    cv: 'CV',
+    cvLabel: 'Download CV as PDF',
+    language: 'Language',
+    themeToLight: 'Switch to light mode',
+    themeToDark: 'Switch to dark mode',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
+
+  hero: {
+    lead: 'I design and build the systems that move data from where it is generated to where it is used: organised, traceable and ready to query.',
+    ctaProjects: 'See projects',
+    ctaCv: 'Download CV',
+    ctaContact: 'Get in touch',
+  },
+
+  stack: {
+    title: 'My stack',
+    intro: 'How the tools I use every day fit together. Pick a layer to see what I use each one for.',
+    diagramLabel: 'Stack layers',
+    learning: 'Learning',
+    tools: 'tools',
+  },
+
+  projects: {
+    title: 'Projects',
+    grade: 'Grade',
+    challenge: 'The challenge',
+    approach: 'The approach',
+    pipeline: 'How it works',
+    validation: 'Validation',
+    stack: 'Stack',
+    repo: 'View repository on GitHub',
+    demo: 'View demo',
+    upcoming: 'More projects on the way',
+  },
+
+  about: {
+    title: 'About',
+    processTitle: 'How I work',
+  },
+
+  contact: {
+    title: 'Contact',
+    lead: 'Got a data project or an open role? Write to me.',
+    copy: 'Copy email',
+    copied: 'Email copied',
+    copyError: 'Could not copy. Select the email and copy it manually.',
+    cv: 'Download CV (PDF)',
+  },
+
+  footer: {
+    backToTop: 'Back to top',
+  },
+}

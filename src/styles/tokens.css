@@ -1,0 +1,75 @@
+/*
+ * Tokens de diseño: «plano técnico».
+ * El ámbar (--accent) se reserva para estados: activo, seleccionado, en curso y foco.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Paleta oscura (por defecto) */
+  --bg: #121e24;
+  --surface: #182830;
+  --line: #2b3f48;
+  --line-strong: #3d5560;
+  --text: #e3ebee;
+  --muted: #93a7b0;
+  --accent: #e8b04b;
+  --accent-soft: rgb(232 176 75 / 0.14);
+  --on-accent: #121e24;
+  --nav-bg: rgb(18 30 36 / 0.85);
+
+  /* Tipografía */
+  --font: 'Archivo', system-ui, sans-serif;
+  --fs-xs: 0.875rem; /* 14 */
+  --fs-base: 1.0625rem; /* 17 */
+  --fs-md: 1.3125rem; /* 21 */
+  --fs-lg: 1.75rem; /* 28 */
+  --fs-xl: 2.25rem; /* 36 */
+  --fs-2xl: 3.5rem; /* 56 */
+  --fs-display: clamp(3rem, 8vw, 7rem);
+
+  --wdth-wide: 125;
+  --wdth-normal: 100;
+  --wdth-narrow: 82;
+
+  --measure: 62ch;
+
+  /* Espaciado (base 4) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+
+  /* Rejilla */
+  --container: 1200px;
+  --gutter: 1.5rem;
+  --margin: clamp(1.25rem, 5vw, 4rem);
+  --nav-h: 4rem;
+
+  /* Radios por jerarquía */
+  --r-control: 6px;
+  --r-node: 10px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eef2f3;
+  --surface: #ffffff;
+  --line: #cdd8dc;
+  --line-strong: #a9bac0;
+  --text: #13222a;
+  --muted: #4d6570;
+  --accent: #9a6200;
+  --accent-soft: rgb(154 98 0 / 0.1);
+  --on-accent: #ffffff;
+  --nav-bg: rgb(238 242 243 / 0.85);
+}

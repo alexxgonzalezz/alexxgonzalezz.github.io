@@ -1,10 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-website</title>
+    <title>Alejandro González Carrasco, ingeniero de datos</title>
+    <meta
+      name="description"
+      content="Portfolio de Alejandro González Carrasco, ingeniero de datos: proyectos, retos técnicos y el stack con el que trabaja a diario."
+    />
+    <meta name="theme-color" content="#121E24" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Alejandro González Carrasco, ingeniero de datos" />
+    <meta
+      property="og:description"
+      content="Proyectos, retos técnicos y stack de un ingeniero de datos."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+    />
+
+    <script>
+      // Fija el tema antes del primer pintado para evitar parpadeos.
+      ;(function () {
+        var theme = 'dark'
+        try {
+          var saved = localStorage.getItem('theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme
+        if (theme === 'light') {
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', '#EEF2F3')
+        }
+        try {
+          var lang = localStorage.getItem('lang')
+          if (lang === 'es' || lang === 'en') document.documentElement.lang = lang
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
