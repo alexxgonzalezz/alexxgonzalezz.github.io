@@ -4,12 +4,9 @@ import { Hero } from './components/sections/Hero/Hero.jsx'
 import { Stack } from './components/sections/Stack/Stack.jsx'
 import { Projects } from './components/sections/Projects/Projects.jsx'
 import { About } from './components/sections/About/About.jsx'
-import { Section } from './components/ui/Section/Section.jsx'
-import { useLanguage } from './hooks/useLanguage.js'
+import { Contact } from './components/sections/Contact/Contact.jsx'
 
 function App() {
-  const { t } = useLanguage()
-
   return (
     <>
       <Navbar />
@@ -18,7 +15,7 @@ function App() {
         <Stack />
         <Projects />
         <About />
-        <Section id="contacto" title={t.contact.title} />
+        <Contact />
       </main>
       <Footer />
     </>

@@ -1,0 +1,44 @@
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+}
+
+.email {
+  font-size: clamp(var(--fs-lg), 4vw, var(--fs-2xl));
+  font-variation-settings: 'wdth' var(--wdth-wide);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+.copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.feedback {
+  min-height: 1.6em;
+  margin-top: var(--s-3);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-6);
+}
