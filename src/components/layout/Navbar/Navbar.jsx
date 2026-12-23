@@ -30,7 +30,7 @@ export function Navbar() {
       if (event.key === 'Escape') setMenuOpen(false)
     }
     const onResize = () => {
-      if (window.matchMedia('(min-width: 901px)').matches) setMenuOpen(false)
+      if (window.matchMedia('(min-width: 1001px)').matches) setMenuOpen(false)
     }
     window.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)

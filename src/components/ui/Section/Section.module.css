@@ -22,7 +22,31 @@
   line-height: 1.5;
 }
 
+.action {
+  justify-self: end;
+}
+
+@media (min-width: 761px) {
+  /* La acción comparte fila con la entradilla, al otro extremo. */
+  .header:has(.action) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-6);
+  }
+
+  .header:has(.action) .title {
+    grid-column: 1 / -1;
+  }
+
+  .header:has(.action) .action {
+    align-self: end;
+  }
+}
+
 @media (max-width: 760px) {
+  .action {
+    justify-self: start;
+  }
+
   .section {
     padding-block: var(--s-8);
   }

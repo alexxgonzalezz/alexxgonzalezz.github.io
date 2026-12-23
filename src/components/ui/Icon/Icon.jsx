@@ -28,6 +28,9 @@ const STROKE_ICONS = {
       <circle cx="12" cy="10" r="2.25" />
     </>
   ),
+  chevronDown: <path d="M6 9.5l6 6 6-6" />,
+  expand: <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />,
+  collapse: <path d="M8 5l4 4 4-4M8 19l4-4 4 4" />,
   arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
 }
 

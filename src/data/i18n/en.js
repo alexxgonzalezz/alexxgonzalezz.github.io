@@ -8,6 +8,7 @@ export const en = {
     label: 'Main navigation',
     home: 'Home',
     stack: 'Tech stack',
+    experience: 'Experience',
     projects: 'Projects',
     about: 'About',
     contact: 'Contact',
@@ -31,6 +32,16 @@ export const en = {
     intro: 'What I use to move, transform and store data, and to show the result.',
     hintPause: 'Hover over the strips to pause them.',
     hintDocs: 'Select a technology to open its documentation.',
+  },
+
+  experience: {
+    title: 'Work experience',
+    intro: 'Select a role to see its responsibilities and the technologies used.',
+    expandAll: 'Expand all',
+    collapseAll: 'Collapse all',
+    show: 'Show details',
+    hide: 'Hide details',
+    tech: 'Key technologies',
   },
 
   projects: {

@@ -16,7 +16,7 @@ const category = {
   versioning: { es: 'Control de versiones', en: 'Version control' },
   collaboration: { es: 'Repositorios', en: 'Repositories' },
   frontend: { es: 'Frontend', en: 'Frontend' },
-  learning: { es: 'Aprendiendo', en: 'Learning' },
+  bi: { es: 'Business Intelligence', en: 'Business Intelligence' },
 }
 
 export const tools = [
@@ -141,7 +141,7 @@ export const tools = [
   {
     name: 'Power BI',
     icon: 'powerbi',
-    category: category.learning,
+    category: category.bi,
     learning: true,
     docs: {
       es: 'https://learn.microsoft.com/es-es/power-bi/',

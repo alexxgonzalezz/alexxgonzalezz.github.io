@@ -8,6 +8,7 @@ export const es = {
     label: 'Navegación principal',
     home: 'Inicio',
     stack: 'Stack tecnológico',
+    experience: 'Experiencia',
     projects: 'Proyectos',
     about: 'Sobre mí',
     contact: 'Contacto',
@@ -31,6 +32,16 @@ export const es = {
     intro: 'Lo que uso para mover, transformar y almacenar datos, y para enseñar el resultado.',
     hintPause: 'Pasa el cursor sobre las cintas para pausarlas.',
     hintDocs: 'Pulsa una tecnología para abrir su documentación.',
+  },
+
+  experience: {
+    title: 'Trayectoria profesional',
+    intro: 'Selecciona un puesto para ver el detalle de responsabilidades y tecnologías utilizadas.',
+    expandAll: 'Expandir todo',
+    collapseAll: 'Contraer todo',
+    show: 'Ver detalle',
+    hide: 'Ocultar detalle',
+    tech: 'Tecnologías clave',
   },
 
   projects: {

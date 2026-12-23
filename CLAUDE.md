@@ -20,6 +20,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
 - **Content is data, UI is components.** Everything a visitor reads lives in `src/data/`:
   - `site.js`: name, email, links, CV path.
   - `stack.js`: technologies, their category and docs URL.
+  - `experience.js`: jobs shown in the Experience accordion.
   - `projects.js`: projects plus the "upcoming" row.
   - `about.js`: About text and work process.
   - `navigation.js`: section ids for the nav.

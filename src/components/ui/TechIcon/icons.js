@@ -18,6 +18,7 @@ import {
   siPostgresql,
   siPython,
   siReact,
+  siTelefonica,
 } from 'simple-icons'
 
 export const brandIcons = {
@@ -38,6 +39,7 @@ export const brandIcons = {
   javascript: siJavascript,
   html: siHtml5,
   css: siCss,
+  telefonica: siTelefonica,
 }
 
 // Glifos neutros para lo que no tiene logo en simple-icons.
