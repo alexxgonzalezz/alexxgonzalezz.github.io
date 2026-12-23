@@ -52,6 +52,7 @@
 }
 
 .nav {
+  position: relative;
   margin-right: auto;
 }
 
@@ -79,14 +80,24 @@
   color: var(--text);
 }
 
-.link[aria-current]::after {
-  content: '';
+/* Subrayado único que viaja entre enlaces; Navbar.jsx fija --left y --width. */
+.indicator {
   position: absolute;
-  left: var(--s-3);
-  right: var(--s-3);
   bottom: 0;
+  left: var(--s-3);
+  width: calc(var(--width, 0px) - 2 * var(--s-3));
   height: 2px;
   background: var(--accent);
+  transform: translateX(var(--left, 0));
+  opacity: 0;
+  transition:
+    transform 250ms var(--ease),
+    width 250ms var(--ease),
+    opacity 150ms var(--ease);
+}
+
+.indicator[data-visible] {
+  opacity: 1;
 }
 
 .controls {
@@ -200,13 +211,18 @@
     font-size: var(--fs-md);
   }
 
+  .indicator {
+    display: none;
+  }
+
   .link[aria-current]::after {
+    content: '';
+    position: absolute;
     left: -0.75rem;
-    right: auto;
     top: 50%;
-    bottom: auto;
     width: 2px;
     height: 1.25em;
+    background: var(--accent);
     transform: translateY(-50%);
   }
 }

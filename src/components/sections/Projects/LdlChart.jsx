@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useInView } from '../../../hooks/useInView.js'
 import { useLanguage } from '../../../hooks/useLanguage.js'
 import styles from './LdlChart.module.css'
 
@@ -19,11 +20,17 @@ function spread(positions, gap) {
 }
 
 // Líneas dibujadas en píxeles reales (según el ancho disponible) para que el texto no encoja.
-export function LdlChart({ chart }) {
+// Con `animate`, las líneas avanzan de la semana 0 a la 12 la primera vez que se ven.
+export function LdlChart({ chart, animate = false }) {
   const { t, lang, pick } = useLanguage()
   const ref = useRef(null)
   const [width, setWidth] = useState(0)
   const [week, setWeek] = useState(null)
+  const [skipped, setSkipped] = useState(false)
+  const inView = useInView(ref, 0.5)
+
+  let draw = 'done'
+  if (animate && !skipped) draw = inView ? 'drawing' : 'waiting'
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
@@ -45,6 +52,8 @@ export function LdlChart({ chart }) {
   const onPointerMove = (event) => {
     const offset = event.clientX - event.currentTarget.getBoundingClientRect().left
     const ratio = (offset - PAD.left) / (plotRight - PAD.left)
+    // Al explorar la gráfica se muestra completa, aunque siguiera dibujándose.
+    setSkipped(true)
     setWeek(Math.round(Math.min(1, Math.max(0, ratio)) * LAST_WEEK))
   }
 
@@ -57,6 +66,7 @@ export function LdlChart({ chart }) {
             width={width}
             height={HEIGHT}
             role="img"
+            data-draw={draw}
             aria-label={pick(chart.title)}
             onPointerMove={onPointerMove}
             onPointerLeave={() => setWeek(null)}
@@ -82,9 +92,17 @@ export function LdlChart({ chart }) {
               <line className={styles.cursor} x1={x(week)} x2={x(week)} y1={PAD.top} y2={HEIGHT - PAD.bottom} />
             )}
 
+            <g className={styles.lines}>
+              {chart.series.map((diet, index) => (
+                <polyline
+                  key={diet.id}
+                  data-series={index + 1}
+                  points={diet.values.map((v, w) => `${x(w)},${y(v)}`).join(' ')}
+                />
+              ))}
+            </g>
             {chart.series.map((diet, index) => (
-              <g key={diet.id} data-series={index + 1} className={styles.series}>
-                <polyline points={diet.values.map((v, w) => `${x(w)},${y(v)}`).join(' ')} />
+              <g key={diet.id} data-series={index + 1} className={styles.end}>
                 <circle cx={x(week ?? LAST_WEEK)} cy={y(diet.values[week ?? LAST_WEEK])} r="4" />
                 <text className={styles.axis} x={plotRight + 8} y={ends[index] + 4}>
                   {decimals.format(diet.values.at(-1))}

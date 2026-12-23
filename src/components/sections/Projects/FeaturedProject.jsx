@@ -14,7 +14,7 @@ export function FeaturedProject({ project }) {
   return (
     <article className={styles.card} aria-labelledby={titleId}>
       <div className={styles.visual}>
-        <LdlChart chart={project.chart} />
+        <LdlChart chart={project.chart} animate />
       </div>
 
       <div className={styles.info}>

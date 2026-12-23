@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { ThemeContext } from './ThemeContext.js'
 
 const THEME_COLORS = { dark: '#0A0F1C', light: '#EEF2F3' }
 
-function getInitialTheme() {
-  // index.html ya fijó data-theme antes del primer pintado.
+const REVEAL_MS = 450
+
+// index.html fija data-theme antes del primer pintado.
+function currentTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [theme, setTheme] = useState(currentTheme)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -23,8 +26,40 @@ export function ThemeProvider({ children }) {
     }
   }, [theme])
 
-  const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+  // `origin` es el punto { x, y } desde el que se extiende el tema nuevo.
+  const toggleTheme = useCallback((origin) => {
+    const swap = () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark'
+      document.documentElement.dataset.theme = next
+      flushSync(() => setTheme(next))
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!origin || !document.startViewTransition || reducedMotion) {
+      swap()
+      return
+    }
+
+    const { x, y } = origin
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    )
+    document
+      .startViewTransition(swap)
+      .ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: REVEAL_MS,
+            easing: 'ease-in-out',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        )
+      })
+      .catch(() => {
+        // Transición omitida (por ejemplo, doble clic): el tema cambia igualmente.
+      })
   }, [])
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])

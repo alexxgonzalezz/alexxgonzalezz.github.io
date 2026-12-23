@@ -32,7 +32,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - Language is persisted in `localStorage('lang')` and mirrored to `<html lang>`.
 - **Theme:**
   - An inline script in `index.html` sets `data-theme` on `<html>` from `localStorage('theme')` (default `dark`) before first paint.
-  - `ThemeProvider` reads that attribute and persists changes.
+  - `ThemeProvider` reads that attribute and persists changes. `toggleTheme({ x, y })` reveals the new theme in a circle from that point (View Transitions API, instant where unsupported).
   - All colours are CSS variables in `src/styles/tokens.css` (`:root` = dark, `[data-theme='light']` overrides). Use tokens, never raw colours.
 - **Contexts are split** into `XContext.js` (createContext), `XProvider.jsx` and `hooks/useX.js` because of the `react/only-export-components` lint rule.
 - **Sections** wrap their content in `ui/Section`, which owns the anchor id, the `h2` and the vertical spacing between sections. Don't add section padding elsewhere.
@@ -44,7 +44,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - UI icons are hand-written SVGs in `ui/Icon`.
   - Tech logos (in brand colour) go through `ui/TechIcon/icons.js`, a curated map of named `simple-icons` imports (keep them named so tree-shaking works). Brands missing from simple-icons (SQL, Power BI, LinkedIn) use custom glyphs.
 
-- **Background:** a fixed grid drawn by `body::before` in `base.css`, in both themes.
+- **Background:** a fixed grid drawn by `body::before` in `base.css`, in both themes. `ui/GridGlow` brightens it around the mouse (desktop only); both layers share `--grid-size`.
 
 ## Design rules
 
@@ -55,7 +55,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - `--wdth-narrow` for data.
 - Text is sentence case: no all-caps labels or eyebrows. Content is left-aligned.
 - Use numbered markers only for real sequences (the TFG pipeline).
-- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects, plus the snow and lights of the holiday mode, on by default, which the visitor can turn off. The Hero also types the name once on load (`TypedName`). Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
+- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects, plus the snow and lights of the holiday mode, on by default, which the visitor can turn off. The Hero also types the name once on load (`TypedName`), and the LDL chart in the project card draws itself the first time it is seen (`animate` prop of `LdlChart`). Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
 
 ## Lint rules worth knowing
 

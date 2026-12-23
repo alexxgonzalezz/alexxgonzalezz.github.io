@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { sections } from '../../../data/navigation.js'
 import { languages } from '../../../data/i18n/index.js'
 import { site } from '../../../data/site.js'
@@ -11,12 +11,45 @@ import styles from './Navbar.module.css'
 
 const SECTION_IDS = sections.map((section) => section.id)
 
+// Coloca el subrayado bajo el enlace activo. Solo se desliza si ya estaba visible.
+function placeIndicator(nav, indicator, slide) {
+  const link = nav.querySelector('[aria-current]')
+  if (!link) {
+    delete indicator.dataset.visible
+    return
+  }
+  const jump = !slide || !('visible' in indicator.dataset)
+  if (jump) indicator.style.transition = 'none'
+  indicator.style.setProperty('--left', `${link.offsetLeft}px`)
+  indicator.style.setProperty('--width', `${link.offsetWidth}px`)
+  if (jump) {
+    // Fuerza el cálculo de estilos para que el salto no se anime.
+    void indicator.offsetWidth
+    indicator.style.transition = ''
+  }
+  indicator.dataset.visible = ''
+}
+
 export function Navbar({ festive, onToggleFestive }) {
   const { t, lang, setLang } = useLanguage()
   const { theme, toggleTheme } = useTheme()
   const active = useActiveSection(SECTION_IDS)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const navRef = useRef(null)
+  const indicatorRef = useRef(null)
+
+  useLayoutEffect(() => {
+    placeIndicator(navRef.current, indicatorRef.current, true)
+  }, [active])
+
+  // El ancho de los enlaces cambia con el idioma y al cargar la fuente.
+  useEffect(() => {
+    const nav = navRef.current
+    const observer = new ResizeObserver(() => placeIndicator(nav, indicatorRef.current, false))
+    nav.querySelectorAll('li').forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -43,6 +76,12 @@ export function Navbar({ festive, onToggleFestive }) {
 
   const closeMenu = () => setMenuOpen(false)
 
+  // Centro del botón, no del puntero: funciona igual con teclado.
+  const onToggleTheme = (event) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 })
+  }
+
   return (
     <header
       className={styles.header}
@@ -59,6 +98,7 @@ export function Navbar({ festive, onToggleFestive }) {
         </a>
 
         <nav
+          ref={navRef}
           id="nav-links"
           className={styles.nav}
           aria-label={t.nav.label}
@@ -78,6 +118,7 @@ export function Navbar({ festive, onToggleFestive }) {
               </li>
             ))}
           </ul>
+          <span ref={indicatorRef} className={styles.indicator} aria-hidden="true" />
         </nav>
 
         <div className={styles.controls}>
@@ -111,7 +152,7 @@ export function Navbar({ festive, onToggleFestive }) {
           <button
             type="button"
             className={styles.iconButton}
-            onClick={toggleTheme}
+            onClick={onToggleTheme}
             aria-label={theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark}
           >
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />

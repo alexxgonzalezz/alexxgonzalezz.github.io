@@ -60,6 +60,7 @@
   --gutter: 1.5rem;
   --margin: clamp(1.25rem, 5vw, 4rem);
   --nav-h: 4rem;
+  --grid-size: 56px;
 
   /* Radios por jerarquía */
   --r-control: 6px;

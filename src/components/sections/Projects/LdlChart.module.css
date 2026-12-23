@@ -50,7 +50,7 @@
   --series: var(--series-4);
 }
 
-.series polyline {
+.lines polyline {
   fill: none;
   stroke: var(--series);
   stroke-width: 2;
@@ -58,10 +58,41 @@
   stroke-linecap: round;
 }
 
-.series circle {
+.end circle {
   fill: var(--series);
   stroke: var(--surface);
   stroke-width: 2;
+}
+
+/* Primera vez en pantalla: avanzan las líneas y después aparecen los valores finales. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-draw='waiting'] :is(.lines, .end) {
+    visibility: hidden;
+  }
+
+  [data-draw='drawing'] .lines {
+    animation: draw 1400ms ease-in-out backwards;
+  }
+
+  [data-draw='drawing'] .end {
+    animation: show 250ms var(--ease) 1300ms backwards;
+  }
+}
+
+/* El margen negativo evita recortar el grosor de las líneas. */
+@keyframes draw {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
 }
 
 .tooltip {
