@@ -12,6 +12,7 @@ export const es = {
     projects: 'Proyectos',
     contact: 'Contacto',
     language: 'Idioma',
+    festive: 'Modo navideño',
     themeToLight: 'Cambiar a modo claro',
     themeToDark: 'Cambiar a modo oscuro',
     openMenu: 'Abrir menú',

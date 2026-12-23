@@ -5,11 +5,15 @@ import { Stack } from './components/sections/Stack/Stack.jsx'
 import { Experience } from './components/sections/Experience/Experience.jsx'
 import { Projects } from './components/sections/Projects/Projects.jsx'
 import { Contact } from './components/sections/Contact/Contact.jsx'
+import { Snow } from './components/ui/Festive/Snow.jsx'
+import { useFestive } from './hooks/useFestive.js'
 
 function App() {
+  const [festive, toggleFestive] = useFestive()
+
   return (
     <>
-      <Navbar />
+      <Navbar festive={festive} onToggleFestive={toggleFestive} />
       <main id="contenido">
         <Hero />
         <Stack />
@@ -18,6 +22,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      {festive && <Snow />}
     </>
   )
 }

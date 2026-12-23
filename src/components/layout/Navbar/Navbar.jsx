@@ -6,11 +6,12 @@ import { useActiveSection } from '../../../hooks/useActiveSection.js'
 import { useLanguage } from '../../../hooks/useLanguage.js'
 import { useTheme } from '../../../hooks/useTheme.js'
 import { Icon } from '../../ui/Icon/Icon.jsx'
+import { Garland, SantaHat } from '../../ui/Festive/Garland.jsx'
 import styles from './Navbar.module.css'
 
 const SECTION_IDS = sections.map((section) => section.id)
 
-export function Navbar() {
+export function Navbar({ festive, onToggleFestive }) {
   const { t, lang, setLang } = useLanguage()
   const { theme, toggleTheme } = useTheme()
   const active = useActiveSection(SECTION_IDS)
@@ -53,6 +54,7 @@ export function Navbar() {
 
       <div className={styles.bar}>
         <a href="#inicio" className={styles.monogram} aria-label={`${site.name}, ${t.nav.home}`}>
+          {festive && <SantaHat />}
           {site.monogram}
         </a>
 
@@ -97,6 +99,17 @@ export function Navbar() {
 
           <button
             type="button"
+            className={`${styles.iconButton} ${styles.festiveButton}`}
+            onClick={onToggleFestive}
+            aria-pressed={festive}
+            aria-label={t.nav.festive}
+            title={t.nav.festive}
+          >
+            <Icon name="snowflake" />
+          </button>
+
+          <button
+            type="button"
             className={styles.iconButton}
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark}
@@ -116,6 +129,8 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      {festive && <Garland />}
     </header>
   )
 }

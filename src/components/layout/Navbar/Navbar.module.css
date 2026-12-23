@@ -43,6 +43,7 @@
 }
 
 .monogram {
+  position: relative;
   font-variation-settings: 'wdth' var(--wdth-wide);
   font-weight: 800;
   font-size: var(--fs-base);
@@ -142,6 +143,12 @@
   background: var(--surface);
 }
 
+.festiveButton[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
 .menuButton {
   display: none;
 }
@@ -158,6 +165,7 @@
 
   .nav {
     position: absolute;
+    z-index: 1;
     top: var(--nav-h);
     left: 0;
     right: 0;

@@ -38,6 +38,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Rejilla de fondo, fija y desvanecida hacia los bordes. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 56px 56px;
+  opacity: 0.6;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 20%, transparent 100%);
+}
+
 h1,
 h2,
 h3,

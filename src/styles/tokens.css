@@ -7,16 +7,18 @@
   color-scheme: dark;
 
   /* Paleta oscura (por defecto) */
-  --bg: #121e24;
-  --surface: #182830;
-  --line: #2b3f48;
-  --line-strong: #3d5560;
-  --text: #e3ebee;
-  --muted: #93a7b0;
+  --bg: #0a0f1c;
+  --surface: #121a2c;
+  --line: #222d45;
+  --line-strong: #354363;
+  --text: #e6eaf4;
+  --muted: #94a0bb;
   --accent: #e8b04b;
-  --on-accent: #121e24;
-  --nav-bg: rgb(18 30 36 / 0.85);
+  --on-accent: #0a0f1c;
+  --nav-bg: rgb(10 15 28 / 0.82);
   --ok: #3ecf7a;
+  --snow: rgb(235 244 250 / 0.85);
+  --festive-red: #d63a3a;
   /* Series de gráficas, validadas para daltonismo sobre --surface. */
   --series-1: #338ced;
   --series-2: #e76624;
@@ -77,6 +79,7 @@
   --on-accent: #ffffff;
   --nav-bg: rgb(238 242 243 / 0.85);
   --ok: #1a8a4a;
+  --snow: rgb(105 145 180 / 0.7);
   --series-1: #257de0;
   --series-2: #f47230;
   --series-3: #00b894;

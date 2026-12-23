@@ -28,6 +28,9 @@ const STROKE_ICONS = {
       <circle cx="12" cy="10" r="2.25" />
     </>
   ),
+  snowflake: (
+    <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
+  ),
   chevronDown: <path d="M6 9.5l6 6 6-6" />,
   expand: <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />,
   collapse: <path d="M8 5l4 4 4-4M8 19l4-4 4 4" />,

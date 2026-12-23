@@ -12,6 +12,7 @@ export const en = {
     projects: 'Projects',
     contact: 'Contact',
     language: 'Language',
+    festive: 'Holiday mode',
     themeToLight: 'Switch to light mode',
     themeToDark: 'Switch to dark mode',
     openMenu: 'Open menu',

@@ -44,6 +44,8 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - UI icons are hand-written SVGs in `ui/Icon`.
   - Tech logos (in brand colour) go through `ui/TechIcon/icons.js`, a curated map of named `simple-icons` imports (keep them named so tree-shaking works). Brands missing from simple-icons (SQL, Power BI, LinkedIn) use custom glyphs.
 
+- **Background:** a fixed grid drawn by `body::before` in `base.css`, in both themes.
+
 ## Design rules
 
 - The amber `--accent` marks **state only**: active nav item, focus ring and copy confirmation. Don't use it as decoration. Chart series use the `--series-*` tokens in fixed order.
@@ -53,7 +55,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - `--wdth-narrow` for tools and data.
 - Text is sentence case: no all-caps labels or eyebrows. Content is left-aligned.
 - Use numbered markers only for real sequences (the TFG pipeline).
-- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects. Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
+- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects, plus the snow and lights of the holiday mode, which the visitor turns on (off by default). Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
 
 ## Lint rules worth knowing
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ThemeContext } from './ThemeContext.js'
 
-const THEME_COLORS = { dark: '#121E24', light: '#EEF2F3' }
+const THEME_COLORS = { dark: '#0A0F1C', light: '#EEF2F3' }
 
 function getInitialTheme() {
   // index.html ya fijó data-theme antes del primer pintado.
