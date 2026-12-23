@@ -36,7 +36,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - All colours are CSS variables in `src/styles/tokens.css` (`:root` = dark, `[data-theme='light']` overrides). Use tokens, never raw colours.
 - **Contexts are split** into `XContext.js` (createContext), `XProvider.jsx` and `hooks/useX.js` because of the `react/only-export-components` lint rule.
 - **Sections** wrap their content in `ui/Section`, which owns the anchor id, the `h2` and the vertical spacing between sections. Don't add section padding elsewhere.
-- **Stack strip** (`components/sections/Stack/TechMarquee`): an endless CSS marquee of the `tools` in `stack.js`, each linking to its official docs. It pauses on hover, and turns into a static wrapped grid on keyboard focus or `prefers-reduced-motion`. It is rendered full width through the `bleed` prop of `ui/Section`.
+- **Stack strip** (`components/sections/Stack/TechMarquee`): two endless CSS marquees running in opposite directions, each with half of the `tools` in `stack.js`, each card linking to its official docs. It pauses on hover, and turns into a static wrapped grid on keyboard focus or `prefers-reduced-motion`. It is rendered full width through the `bleed` prop of `ui/Section`.
 - **Projects:**
   - The first project with `featured: true` renders as a case study (`FeaturedProject`); the rest render as rows (`ProjectList`).
   - Optional fields (`pipeline`, `validation`, `outcome`, `year`, `links.demo`) render only when present.

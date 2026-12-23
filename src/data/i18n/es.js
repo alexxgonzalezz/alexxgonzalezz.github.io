@@ -29,7 +29,7 @@ export const es = {
   stack: {
     title: 'Tecnologías con las que trabajo cada día',
     intro: 'Lo que uso para mover, transformar y almacenar datos, y para enseñar el resultado.',
-    hintPause: 'Pasa el cursor sobre la cinta para pausarla.',
+    hintPause: 'Pasa el cursor sobre las cintas para pausarlas.',
     hintDocs: 'Pulsa una tecnología para abrir su documentación.',
   },
 

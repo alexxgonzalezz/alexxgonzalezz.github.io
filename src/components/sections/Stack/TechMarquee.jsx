@@ -3,14 +3,17 @@ import { useLanguage } from '../../../hooks/useLanguage.js'
 import { TechIcon } from '../../ui/TechIcon/TechIcon.jsx'
 import styles from './TechMarquee.module.css'
 
-// Cinta sin fin: la lista va dos veces y la pista se desplaza justo la mitad.
-// La copia existe solo para la vista (fuera del árbol de accesibilidad y del tabulador).
+const half = Math.ceil(tools.length / 2)
+const rows = [tools.slice(0, half), tools.slice(half)]
+
+// Dos cintas sin fin en sentidos opuestos. En cada una la lista va dos veces y la
+// pista se desplaza justo la mitad. La copia existe solo para la vista (fuera del árbol de accesibilidad y del tabulador).
 export function TechMarquee() {
   const { t, pick } = useLanguage()
 
-  const renderList = (copy) => (
+  const renderList = (row, copy) => (
     <ul className={styles.list} aria-hidden={copy || undefined} data-copy={copy || undefined}>
-      {tools.map((tool) => (
+      {row.map((tool) => (
         <li key={tool.name}>
           <a
             className={styles.card}
@@ -36,10 +39,12 @@ export function TechMarquee() {
 
   return (
     <div className={styles.viewport}>
-      <div className={styles.track}>
-        {renderList(false)}
-        {renderList(true)}
-      </div>
+      {rows.map((row) => (
+        <div key={row[0].name} className={styles.track}>
+          {renderList(row, false)}
+          {renderList(row, true)}
+        </div>
+      ))}
     </div>
   )
 }

@@ -1,6 +1,9 @@
 .viewport {
   --gap: var(--s-4);
   --fade: clamp(2rem, 8vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
   overflow: hidden;
   /* Aire para que el anillo de foco no se recorte. */
   padding-block: var(--s-2);
@@ -10,7 +13,12 @@
 .track {
   display: flex;
   width: max-content;
-  animation: scroll 70s linear infinite;
+  animation: scroll 40s linear infinite;
+}
+
+/* La cinta inferior recorre lo mismo al revés: hacia la derecha. */
+.track:nth-child(2) {
+  animation-direction: reverse;
 }
 
 .viewport:hover .track {
@@ -26,6 +34,9 @@
 .list {
   display: flex;
   gap: var(--gap);
+  /* En pantallas muy anchas la fila se reparte para no dejar huecos. */
+  justify-content: space-around;
+  min-width: 100vw;
   /* Mismo hueco al final de cada copia para que el bucle no dé saltos. */
   padding-right: var(--gap);
 }
@@ -109,6 +120,8 @@
 
 .viewport:has(:focus-visible) .list {
   flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
   padding-inline: var(--margin);
 }
 
@@ -129,6 +142,8 @@
 
   .list {
     flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
     padding-inline: var(--margin);
   }
 
