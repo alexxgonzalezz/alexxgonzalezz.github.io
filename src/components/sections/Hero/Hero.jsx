@@ -4,6 +4,7 @@ import { Button } from '../../ui/Button/Button.jsx'
 import { Container } from '../../ui/Container/Container.jsx'
 import { Icon } from '../../ui/Icon/Icon.jsx'
 import styles from './Hero.module.css'
+import { TypedName } from './TypedName.jsx'
 
 export function Hero() {
   const { t, pick } = useLanguage()
@@ -26,8 +27,7 @@ export function Hero() {
 
         <div>
           <h1 id="inicio-title" className={styles.name}>
-            <span className={styles.line}>{site.firstName}</span>{' '}
-            <span className={styles.line}>{site.lastName}</span>
+            <TypedName lines={[site.firstName, site.lastName]} />
           </h1>
           <p className={styles.role}>
             {pick(site.role)}
