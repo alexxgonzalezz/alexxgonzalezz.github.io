@@ -21,10 +21,9 @@ export const es = {
   },
 
   hero: {
-    lead: 'Diseño y construyo los sistemas que llevan los datos desde donde se generan hasta donde se usan: ordenados, trazables y listos para consultar.',
-    ctaProjects: 'Ver proyectos',
-    ctaCv: 'Descargar CV',
-    ctaContact: 'Contactar',
+    lead: 'Me gusta convertir datos desordenados en información en la que se puede confiar. Construyo pipelines claros y mantenibles, y disfruto entendiendo cada paso entre el origen del dato y quien lo usa.',
+    ctaProjects: 'Explorar proyectos',
+    ctaContact: 'Hablemos',
   },
 
   stack: {

@@ -21,10 +21,9 @@ export const en = {
   },
 
   hero: {
-    lead: 'I design and build the systems that move data from where it is generated to where it is used: organised, traceable and ready to query.',
-    ctaProjects: 'See projects',
-    ctaCv: 'Download CV',
-    ctaContact: 'Get in touch',
+    lead: 'I like turning messy data into information you can trust. I build clear, maintainable pipelines, and I enjoy understanding every step between where data comes from and who uses it.',
+    ctaProjects: 'Explore projects',
+    ctaContact: 'Let’s talk',
   },
 
   stack: {

@@ -14,8 +14,7 @@ export const projects = [
   {
     id: 'tfg-cardiovascular-abm',
     featured: true,
-    // TODO: año de defensa del TFG (se muestra junto al contexto si lo rellenas).
-    year: null,
+    year: 2026,
     grade: '10/10',
     title: {
       es: 'Modelo basado en agentes para evaluar dietas en la salud cardiovascular',

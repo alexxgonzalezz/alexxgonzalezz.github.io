@@ -14,6 +14,9 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/alejandro-gonzález-carrasco',
   },
 
+  photo: '/photos/foto-traje.jpeg',
+  location: 'Madrid',
+
   cv: '/cv/alejandro-gonzalez-carrasco-cv.pdf',
 
   status: {
