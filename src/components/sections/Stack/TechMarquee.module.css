@@ -94,16 +94,6 @@
   font-variation-settings: 'wdth' var(--wdth-narrow);
 }
 
-.card[data-learning] .category::before {
-  content: '';
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: var(--s-2);
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 /*
  * Al navegar con teclado, o con movimiento reducido, la cinta se convierte en una
  * rejilla quieta: así ninguna tarjeta con foco queda fuera de la vista.

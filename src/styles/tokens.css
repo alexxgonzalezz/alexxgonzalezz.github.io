@@ -17,6 +17,12 @@
   --accent-soft: rgb(232 176 75 / 0.14);
   --on-accent: #121e24;
   --nav-bg: rgb(18 30 36 / 0.85);
+  --ok: #3ecf7a;
+  /* Series de gráficas, validadas para daltonismo sobre --surface. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
 
   /* Tipografía */
   --font: 'Archivo', system-ui, sans-serif;
@@ -72,4 +78,9 @@
   --accent-soft: rgb(154 98 0 / 0.1);
   --on-accent: #ffffff;
   --nav-bg: rgb(238 242 243 / 0.85);
+  --ok: #1a8a4a;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
 }

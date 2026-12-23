@@ -162,7 +162,7 @@
   display: none;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .bar {
     gap: var(--s-3);
     justify-content: space-between;

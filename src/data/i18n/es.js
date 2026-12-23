@@ -10,7 +10,6 @@ export const es = {
     stack: 'Stack tecnológico',
     experience: 'Experiencia',
     projects: 'Proyectos',
-    about: 'Sobre mí',
     contact: 'Contacto',
     cv: 'CV',
     cvLabel: 'Descargar CV en PDF',
@@ -30,8 +29,6 @@ export const es = {
   stack: {
     title: 'Tecnologías con las que trabajo cada día',
     intro: 'Lo que uso para mover, transformar y almacenar datos, y para enseñar el resultado.',
-    hintPause: 'Pasa el cursor sobre las cintas para pausarlas.',
-    hintDocs: 'Pulsa una tecnología para abrir su documentación.',
   },
 
   experience: {
@@ -46,20 +43,19 @@ export const es = {
 
   projects: {
     title: 'Proyectos',
+    intro: 'Mi trabajo explicado desde el problema hasta los resultados.',
+    featured: 'Proyecto destacado',
     grade: 'Calificación',
+    change: 'Cambio del colesterol LDL tras 12 semanas',
+    weeks: 'Semanas de intervención',
+    week: 'Semana',
+    caseStudy: 'Ver caso de estudio',
+    close: 'Cerrar',
     challenge: 'El reto',
-    approach: 'El enfoque',
-    pipeline: 'Cómo funciona',
-    validation: 'Validación',
-    stack: 'Stack',
-    repo: 'Ver repositorio en GitHub',
-    demo: 'Ver demo',
-    upcoming: 'Más proyectos en camino',
-  },
-
-  about: {
-    title: 'Sobre mí',
-    processTitle: 'Cómo trabajo',
+    approach: 'Cómo se ha abordado',
+    conclusions: 'Conclusiones',
+    stack: 'Tecnologías utilizadas',
+    repo: 'Ver en GitHub',
   },
 
   contact: {

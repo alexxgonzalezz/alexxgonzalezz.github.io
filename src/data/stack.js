@@ -2,7 +2,7 @@
 //
 // `icon` apunta a src/components/ui/TechIcon/icons.js.
 // `docs` es la documentación oficial: una URL, o { es, en } si existe traducida.
-// `learning: true` la marca como «aprendiendo» (borde discontinuo y punto ámbar).
+// `learning: true` la marca como «aprendiendo» (borde discontinuo).
 
 const category = {
   language: { es: 'Lenguaje', en: 'Language' },

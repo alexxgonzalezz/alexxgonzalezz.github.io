@@ -21,8 +21,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - `site.js`: name, email, links, CV path.
   - `stack.js`: technologies, their category and docs URL.
   - `experience.js`: jobs shown in the Experience accordion.
-  - `projects.js`: projects plus the "upcoming" row.
-  - `about.js`: About text and work process.
+  - `projects.js`: projects (including chart data) plus the "upcoming" notice.
   - `navigation.js`: section ids for the nav.
   - `i18n/{es,en}.js`: interface strings.
 
@@ -39,22 +38,22 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
 - **Sections** wrap their content in `ui/Section`, which owns the anchor id, the `h2` and the vertical spacing between sections. Don't add section padding elsewhere.
 - **Stack strip** (`components/sections/Stack/TechMarquee`): two endless CSS marquees running in opposite directions, each with half of the `tools` in `stack.js`, each card linking to its official docs. It pauses on hover, and turns into a static wrapped grid on keyboard focus or `prefers-reduced-motion`. It is rendered full width through the `bleed` prop of `ui/Section`.
 - **Projects:**
-  - The first project with `featured: true` renders as a case study (`FeaturedProject`); the rest render as rows (`ProjectList`).
-  - Optional fields (`pipeline`, `validation`, `outcome`, `year`, `links.demo`) render only when present.
+  - The project with `featured: true` renders as a horizontal card (`FeaturedProject`) with an LDL chart, and opens its case study in a native `<dialog>` (`CaseStudy`).
+  - **Planned, not built yet** (build it when the user adds a project): non-featured projects as vertical cards in a grid below the featured one, and a filter by project category. Today only the featured project renders.
 - **Icons:**
   - UI icons are hand-written SVGs in `ui/Icon`.
   - Tech logos (in brand colour) go through `ui/TechIcon/icons.js`, a curated map of named `simple-icons` imports (keep them named so tree-shaking works). Brands missing from simple-icons (SQL, Power BI, LinkedIn) use custom glyphs.
 
 ## Design rules
 
-- The amber `--accent` marks **state only**: active nav item, "learning" status, focus ring and copy confirmation. Don't use it as decoration.
+- The amber `--accent` marks **state only**: active nav item, current-job status, focus ring and copy confirmation. Don't use it as decoration. Chart series use the `--series-*` tokens in fixed order.
 - Typography is a single family, Archivo (Google Fonts), and its width axis encodes hierarchy:
   - `--wdth-wide` for identity and headings.
   - Normal width for reading.
   - `--wdth-narrow` for tools and data.
 - Text is sentence case: no all-caps labels or eyebrows. Content is left-aligned.
-- Use numbered markers only for real sequences (TFG pipeline, work process).
-- Motion: the only non-triggered animation is the technology strip. Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
+- Use numbered markers only for real sequences (the TFG pipeline).
+- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects. Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
 
 ## Lint rules worth knowing
 

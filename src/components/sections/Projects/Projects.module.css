@@ -1,157 +1,111 @@
-/* ---------------- Caso de estudio ---------------- */
+/* Proyecto destacado: tarjeta horizontal con la gráfica a la izquierda. */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-6);
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r-node) + var(--s-2));
+  background: var(--surface);
+}
 
-.featured {
-  padding-top: var(--s-6);
-  border-top: 1px solid var(--text);
+.visual {
+  display: flex;
+  align-items: center;
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-node);
+}
+
+.info {
+  display: grid;
+  align-content: center;
+  gap: var(--s-5);
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--s-2) var(--s-5);
+  gap: var(--s-3);
   color: var(--muted);
   font-size: var(--fs-xs);
+}
+
+.badge {
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
   font-weight: 500;
 }
 
-.grade strong {
-  color: var(--text);
-  font-variation-settings: 'wdth' var(--wdth-narrow);
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-
-.featuredTitle {
-  max-width: 22ch;
-  margin-top: var(--s-5);
-  font-size: clamp(var(--fs-lg), 3.4vw, var(--fs-2xl));
+.title {
+  font-size: var(--fs-lg);
   font-variation-settings: 'wdth' var(--wdth-wide);
   font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  margin-top: var(--s-3);
+  font-weight: 550;
+  line-height: 1.4;
 }
 
 .summary {
-  max-width: var(--measure);
-  margin-top: var(--s-5);
-  font-size: var(--fs-md);
-  line-height: 1.5;
-}
-
-.subhead {
-  margin-bottom: var(--s-3);
   color: var(--muted);
-  font-size: var(--fs-xs);
-  font-weight: 600;
 }
 
-.body {
-  max-width: var(--measure);
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-6) var(--gutter);
-  margin-top: var(--s-8);
-}
-
-.block {
-  margin-top: var(--s-8);
-}
-
-/* Pasos del pipeline: secuencia real, por eso van numerados. */
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--gutter);
-}
-
-.step {
-  position: relative;
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--line-strong);
-}
-
-.stepNumber {
-  display: block;
+.label {
   margin-bottom: var(--s-2);
   color: var(--muted);
   font-size: var(--fs-xs);
-  font-variation-settings: 'wdth' var(--wdth-narrow);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
-.stepTitle {
-  font-weight: 650;
-  line-height: 1.3;
-}
-
-.stepDetail {
-  margin-top: var(--s-2);
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.closing {
+.changes {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--s-7) var(--s-8);
-  margin-top: var(--s-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2) var(--s-4);
 }
 
-.aside {
-  display: grid;
-  align-content: start;
-  gap: var(--s-6);
-}
-
-/* Tabla de validación */
-.tableWrap {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-}
-
-.caption {
-  margin-bottom: var(--s-3);
-  color: var(--text);
-  text-align: left;
-}
-
-.table th,
-.table td {
-  padding: var(--s-3) var(--s-4) var(--s-3) 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: baseline;
-}
-
-.table thead th {
-  color: var(--muted);
+.changes li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
   font-size: var(--fs-xs);
-  font-weight: 600;
-  border-bottom-color: var(--line-strong);
 }
 
-.table tbody th {
-  font-weight: 500;
-}
-
-.table .num {
-  padding-right: 0;
-  padding-left: var(--s-4);
-  text-align: right;
-  font-variation-settings: 'wdth' var(--wdth-narrow);
+.changes strong {
+  min-width: 2.75rem;
+  font-size: var(--fs-base);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+}
+
+.dietName {
+  color: var(--muted);
+}
+
+.key {
+  flex: none;
+  width: 0.75rem;
+  height: 3px;
+}
+
+.key[data-series='1'] {
+  background: var(--series-1);
+}
+
+.key[data-series='2'] {
+  background: var(--series-2);
+}
+
+.key[data-series='3'] {
+  background: var(--series-3);
+}
+
+.key[data-series='4'] {
+  background: var(--series-4);
 }
 
 .stack {
@@ -175,105 +129,49 @@
   gap: var(--s-3);
 }
 
-/* ---------------- Lista de proyectos ---------------- */
-
-.list {
-  margin-top: var(--s-8);
-}
-
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-4) var(--gutter);
-  padding-block: var(--s-6);
-  border-top: 1px solid var(--line);
-}
-
-.rowTitle {
-  font-size: var(--fs-md);
-  font-variation-settings: 'wdth' 112;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.rowContext {
-  margin-top: var(--s-2);
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
-
-.rowBody {
-  display: grid;
-  gap: var(--s-4);
-}
-
-/* ---------------- Próximos proyectos ---------------- */
-
 .upcoming {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s-3);
-  margin-top: var(--s-8);
-  padding-top: var(--s-5);
-  border-top: 1px dashed var(--line-strong);
+  margin-top: var(--s-6);
   color: var(--muted);
 }
 
 .upcomingDot {
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border: 1.5px dashed currentColor;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
-  transform: translateY(-0.1em);
+  background: var(--ok);
+  animation: blink 1.6s ease-in-out infinite;
 }
 
-.upcomingLabel {
-  color: var(--text);
-  font-weight: 600;
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
 }
 
 @media (max-width: 900px) {
-  .pipeline {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .step {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    column-gap: var(--s-3);
-    padding-block: var(--s-4);
-  }
-
-  .stepNumber {
-    grid-row: span 2;
-    margin: 0;
-    line-height: 1.6;
-  }
-
-  .stepDetail {
-    grid-column: 2;
-  }
-
-  .closing {
-    grid-template-columns: 1fr;
+  .card {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
-  .columns,
-  .row {
-    grid-template-columns: 1fr;
+  .card {
+    padding: var(--s-3);
   }
 
-  .columns,
-  .block,
-  .closing {
-    margin-top: var(--s-7);
+  .visual {
+    padding: var(--s-3);
   }
 
-  .summary {
-    font-size: var(--fs-base);
+  .info {
+    padding: var(--s-2);
+  }
+
+  .changes {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

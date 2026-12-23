@@ -1,32 +1,52 @@
-// Proyectos. El primero con `featured: true` se muestra como caso de estudio;
-// el resto aparece como lista, así que añadir uno nuevo es añadir un objeto.
+// Proyectos. El que tiene `featured: true` se muestra en la tarjeta horizontal
+// y su caso de estudio se abre en un diálogo.
 //
-// Campos (los marcados con ? son opcionales y solo se muestran si existen):
-//   id, featured?, title, context, year?, grade?, summary,
-//   challenge?, approach?, outcome?,
-//   pipeline?:   [{ title, detail }]            → pasos numerados
-//   validation?: { caption, columns, rows }     → tabla de resultados
-//   stack:       ['Python', …]
-//   links:       { repo?, demo? }
+// Pendiente para cuando haya más proyectos: tarjetas verticales debajo del
+// destacado y filtro por categoría (ver CLAUDE.md).
+//
 // Los textos traducibles van como { es, en }.
 
 export const projects = [
   {
     id: 'tfg-cardiovascular-abm',
     featured: true,
-    year: 2026,
+    date: { es: 'Julio de 2026', en: 'July 2026' },
     grade: '10/10',
-    title: {
-      es: 'Modelo basado en agentes para evaluar dietas en la salud cardiovascular',
-      en: 'Agent-based model to evaluate diets for cardiovascular health',
-    },
-    context: {
-      es: 'Trabajo de Fin de Grado, Ingeniería y Sistemas de Datos (ETSIT-UPM)',
-      en: 'Bachelor’s thesis, Data Systems Engineering (ETSIT-UPM)',
+    title: { es: 'Trabajo de Fin de Grado', en: 'Bachelor’s thesis' },
+    subtitle: {
+      es: 'Diseño y Desarrollo de un Modelo Basado en Agentes para Evaluar la Eficacia de las Intervenciones Dietéticas en la Salud Cardiovascular',
+      en: 'Design and development of an agent-based model to evaluate the effectiveness of dietary interventions on cardiovascular health',
     },
     summary: {
-      es: 'Un simulador que predice cómo evolucionan el colesterol total y el LDL de una población durante 12 semanas con cuatro dietas: mediterránea, baja en grasas, vegetariana y cetogénica.',
-      en: 'A simulator that predicts how total and LDL cholesterol evolve in a population over 12 weeks on four diets: Mediterranean, low-fat, vegetarian and ketogenic.',
+      es: 'Un simulador que predice cómo cambia el colesterol de una población durante 12 semanas según la dieta que sigue.',
+      en: 'A simulator that predicts how a population’s cholesterol changes over 12 weeks depending on its diet.',
+    },
+    // Media de colesterol LDL (mmol/L) por semana, de la 0 a la 12. Valores leídos
+    // de results/evolucion_ldl.png del repositorio. El orden fija el color de cada serie.
+    chart: {
+      title: { es: 'Colesterol LDL (mmol/L) en 12 semanas', en: 'LDL cholesterol (mmol/L) over 12 weeks' },
+      series: [
+        {
+          id: 'mediterranean',
+          label: { es: 'Mediterránea', en: 'Mediterranean' },
+          values: [4.4, 4.35, 4.25, 4.15, 4.06, 3.99, 3.95, 3.93, 3.92, 3.92, 3.91, 3.91, 3.91],
+        },
+        {
+          id: 'low-fat',
+          label: { es: 'Baja en grasas', en: 'Low-fat' },
+          values: [4.11, 4.07, 4.02, 3.96, 3.91, 3.88, 3.85, 3.84, 3.83, 3.83, 3.83, 3.83, 3.83],
+        },
+        {
+          id: 'keto',
+          label: { es: 'Cetogénica', en: 'Ketogenic' },
+          values: [4.19, 4.24, 4.32, 4.4, 4.48, 4.53, 4.57, 4.58, 4.59, 4.6, 4.6, 4.6, 4.6],
+        },
+        {
+          id: 'vegetarian',
+          label: { es: 'Vegetariana', en: 'Vegetarian' },
+          values: [4.18, 4.07, 3.88, 3.66, 3.48, 3.34, 3.25, 3.21, 3.19, 3.18, 3.17, 3.17, 3.17],
+        },
+      ],
     },
     challenge: {
       es: 'Medir el efecto real de una dieta exige ensayos clínicos caros, lentos y difíciles de repetir. El reto era construir una alternativa computacional lo bastante fiel como para experimentar sin poner en riesgo a pacientes reales.',
@@ -73,6 +93,24 @@ export const projects = [
         },
       },
     ],
+    conclusions: [
+      {
+        es: 'La dieta vegetariana fue la más eficaz: redujo el LDL en torno a 1,0 mmol/L.',
+        en: 'The vegetarian diet was the most effective: it lowered LDL by about 1.0 mmol/L.',
+      },
+      {
+        es: 'La mediterránea y la baja en grasas lograron reducciones intermedias y sostenidas.',
+        en: 'The Mediterranean and low-fat diets achieved moderate, sustained reductions.',
+      },
+      {
+        es: 'La cetogénica fue la más perjudicial: el LDL subió en torno a 0,4 mmol/L.',
+        en: 'The ketogenic diet was the most harmful: LDL rose by about 0.4 mmol/L.',
+      },
+      {
+        es: 'El modelo reproduce el ensayo real Medi-RIVAGE con un error relativo inferior al 2 %.',
+        en: 'The model reproduces the real Medi-RIVAGE trial with a relative error below 2%.',
+      },
+    ],
     // Datos de results/mape.tex del repositorio.
     validation: {
       caption: {
@@ -92,22 +130,15 @@ export const projects = [
         { label: { es: 'Baja en grasas, 3 meses', en: 'Low-fat, 3 months' }, study: 6.1, simulation: 6.09, error: 0.18 },
       ],
     },
-    outcome: {
-      es: 'El modelo reproduce el ensayo real con un error relativo inferior al 2 %. La dieta vegetariana resultó la más eficaz para reducir el colesterol, y la cetogénica, la más perjudicial.',
-      en: 'The model reproduces the real trial with a relative error below 2%. The vegetarian diet proved the most effective at lowering cholesterol, and the ketogenic diet the most harmful.',
-    },
-    stack: ['Python', 'Mesa', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter'],
+    stack: ['Python', 'Mesa', 'Pandas', 'NumPy', 'Seaborn'],
     links: {
       repo: 'https://github.com/alexxgonzalezz/TFG_CardiovascularABM',
     },
   },
 ]
 
-// Fila discreta al final de la sección. Pon `enabled: false` para ocultarla.
+// Aviso bajo los proyectos, con el punto verde. Pon `enabled: false` para ocultarlo.
 export const upcoming = {
   enabled: true,
-  text: {
-    es: 'Pipelines con Spark, Kafka y Airflow.',
-    en: 'Pipelines with Spark, Kafka and Airflow.',
-  },
+  text: { es: 'Trabajando en nuevos proyectos…', en: 'Working on new projects…' },
 }
