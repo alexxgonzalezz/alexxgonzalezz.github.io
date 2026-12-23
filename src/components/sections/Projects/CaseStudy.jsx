@@ -4,7 +4,7 @@ import { Button } from '../../ui/Button/Button.jsx'
 import { Icon } from '../../ui/Icon/Icon.jsx'
 import { DietChanges } from './DietChanges.jsx'
 import { LdlChart } from './LdlChart.jsx'
-import { ValidationTable } from './ValidationTable.jsx'
+import { LinkedText } from './LinkedText.jsx'
 import styles from './CaseStudy.module.css'
 
 // Diálogo modal nativo: atrapa el foco, se cierra con Escape o al pulsar fuera.
@@ -61,7 +61,7 @@ export function CaseStudy({ project, onClose }) {
           <ol className={styles.steps}>
             {project.pipeline.map((step) => (
               <li key={step.title.es}>
-                <strong>{pick(step.title)}.</strong> {pick(step.detail)}
+                <strong>{pick(step.title)}.</strong> <LinkedText text={pick(step.detail)} references={project.references} />
               </li>
             ))}
           </ol>
@@ -74,7 +74,6 @@ export function CaseStudy({ project, onClose }) {
               <li key={item.es}>{pick(item)}</li>
             ))}
           </ul>
-          <ValidationTable validation={project.validation} />
         </section>
 
         <footer className={styles.footer}>

@@ -20,19 +20,19 @@ export const es = {
   },
 
   hero: {
-    lead: 'Me gusta convertir datos desordenados en información en la que se puede confiar. Construyo pipelines claros y mantenibles, y disfruto entendiendo cada paso entre el origen del dato y quien lo usa.',
+    lead: 'Me defino como una persona constante, organizada y en aprendizaje continuo. Fuera del código, el pádel, la música y los videojuegos son mi forma de desconectar.',
     ctaProjects: 'Explorar proyectos',
     ctaContact: 'Hablemos',
   },
 
   stack: {
     title: 'Tecnologías con las que trabajo cada día',
-    intro: 'Lo que uso para mover, transformar y almacenar datos, y para enseñar el resultado.',
+    intro: 'Lo que utilizo para transformar los datos en decisiones claras.',
   },
 
   experience: {
     title: 'Trayectoria profesional',
-    intro: 'Selecciona un puesto para ver el detalle de responsabilidades y tecnologías utilizadas.',
+    intro: 'Mi experiencia aplicando la tecnología en equipos y entornos reales.',
     expandAll: 'Expandir todo',
     collapseAll: 'Contraer todo',
     show: 'Ver detalle',
@@ -42,7 +42,7 @@ export const es = {
 
   projects: {
     title: 'Proyectos',
-    intro: 'Mi trabajo explicado desde el problema hasta los resultados.',
+    intro: 'Un pequeño recorrido por mis proyectos más destacados.',
     featured: 'Proyecto destacado',
     grade: 'Calificación',
     change: 'Cambio del colesterol LDL tras 12 semanas',
@@ -59,7 +59,7 @@ export const es = {
 
   contact: {
     title: 'Contacto',
-    lead: '¿Tienes un proyecto de datos o una vacante? Escríbeme.',
+    lead: 'Estoy abierto a conocer los proyectos e inquietudes de otras personas. ¡Escríbeme o sígueme en cualquiera de mis redes sociales!',
     copy: 'Copiar correo',
     copied: 'Correo copiado',
     copyError: 'No se pudo copiar. Selecciona el correo y cópialo a mano.',

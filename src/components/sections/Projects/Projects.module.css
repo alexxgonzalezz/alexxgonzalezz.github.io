@@ -119,8 +119,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-control);
   font-size: var(--fs-xs);
-  font-variation-settings: 'wdth' var(--wdth-narrow);
-  font-weight: 550;
+  font-family: var(--font-mono);
 }
 
 .links {

@@ -27,6 +27,8 @@
 
   /* Tipografía */
   --font: 'Archivo', system-ui, sans-serif;
+  /* Solo para categorías y etiquetas de tecnologías. */
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --fs-xs: 0.875rem; /* 14 */
   --fs-base: 1.0625rem; /* 17 */
   --fs-md: 1.3125rem; /* 21 */

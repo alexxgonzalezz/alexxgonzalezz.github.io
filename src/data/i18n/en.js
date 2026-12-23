@@ -20,19 +20,19 @@ export const en = {
   },
 
   hero: {
-    lead: 'I like turning messy data into information you can trust. I build clear, maintainable pipelines, and I enjoy understanding every step between where data comes from and who uses it.',
+    lead: 'I’d describe myself as consistent, organised and always learning. Away from code, padel, music and video games are how I switch off.',
     ctaProjects: 'Explore projects',
     ctaContact: 'Let’s talk',
   },
 
   stack: {
     title: 'Technologies I work with every day',
-    intro: 'What I use to move, transform and store data, and to show the result.',
+    intro: 'What I use to turn data into clear decisions.',
   },
 
   experience: {
     title: 'Work experience',
-    intro: 'Select a role to see its responsibilities and the technologies used.',
+    intro: 'My experience applying technology in real teams and environments.',
     expandAll: 'Expand all',
     collapseAll: 'Collapse all',
     show: 'Show details',
@@ -42,7 +42,7 @@ export const en = {
 
   projects: {
     title: 'Projects',
-    intro: 'My work explained from the problem to the results.',
+    intro: 'A short tour of my most notable projects.',
     featured: 'Featured project',
     grade: 'Grade',
     change: 'Change in LDL cholesterol after 12 weeks',
@@ -59,7 +59,7 @@ export const en = {
 
   contact: {
     title: 'Contact',
-    lead: 'Got a data project or an open role? Write to me.',
+    lead: 'I’m open to hearing about other people’s projects and questions. Write to me or follow me on any of my social networks!',
     copy: 'Copy email',
     copied: 'Email copied',
     copyError: 'Could not copy. Select the email and copy it manually.',

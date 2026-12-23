@@ -29,8 +29,11 @@ export function ExperienceCard({ job, open, onToggle }) {
           <span className={styles.info}>
             <span className={styles.role}>{pick(job.role)}</span>
             <span className={styles.meta}>
-              <span>{job.company}</span>
-              <span className={styles.period}>{pick(job.period)}</span>
+              <span className={styles.company}>{job.company}</span>
+              <span className={styles.period}>
+                <Icon name="calendar" size={15} />
+                {pick(job.period)}
+              </span>
             </span>
           </span>
           <span className={styles.toggle}>

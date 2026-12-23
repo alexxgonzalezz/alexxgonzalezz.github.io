@@ -86,7 +86,7 @@
 .category {
   color: var(--muted);
   font-size: var(--fs-xs);
-  font-variation-settings: 'wdth' var(--wdth-narrow);
+  font-family: var(--font-mono);
 }
 
 /*

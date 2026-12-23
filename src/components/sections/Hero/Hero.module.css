@@ -3,7 +3,6 @@
   align-items: center;
   min-height: min(100svh, 52rem);
   padding-block: calc(var(--nav-h) + var(--s-8)) var(--s-8);
-  border-bottom: 1px solid var(--line);
 }
 
 .layout {

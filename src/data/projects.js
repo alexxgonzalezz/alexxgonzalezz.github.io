@@ -24,7 +24,7 @@ export const projects = [
     // Media de colesterol LDL (mmol/L) por semana, de la 0 a la 12. Valores leídos
     // de results/evolucion_ldl.png del repositorio. El orden fija el color de cada serie.
     chart: {
-      title: { es: 'Colesterol LDL (mmol/L) en 12 semanas', en: 'LDL cholesterol (mmol/L) over 12 weeks' },
+      title: { es: 'Evolución del Colesterol LDL (mmol/L) durante 12 semanas', en: 'Evolution of LDL cholesterol (mmol/L) over 12 weeks' },
       series: [
         {
           id: 'mediterranean',
@@ -60,15 +60,15 @@ export const projects = [
       {
         title: { es: 'Parametrización', en: 'Parameters' },
         detail: {
-          es: 'Población, ingesta y tasas de abandono tomadas del ensayo clínico de referencia.',
-          en: 'Population, intake and dropout rates taken from the reference clinical trial.',
+          es: 'Población, ingesta y tasas de abandono tomadas del ensayo clínico de referencia (Medi-RIVAGE).',
+          en: 'Population, intake and dropout rates taken from the reference clinical trial (Medi-RIVAGE).',
         },
       },
       {
         title: { es: 'Pacientes virtuales', en: 'Virtual patients' },
         detail: {
-          es: '412 agentes heterogéneos, cada uno con su perfil, colesterol inicial y hábitos.',
-          en: '412 heterogeneous agents, each with their own profile, baseline cholesterol and habits.',
+          es: 'Agentes heterogéneos, cada uno con su propio perfil clínico, colesterol inicial y hábitos.',
+          en: 'Heterogeneous agents, each with their own clinical profile, baseline cholesterol and habits.',
         },
       },
       {
@@ -106,30 +106,9 @@ export const projects = [
         es: 'La cetogénica fue la más perjudicial: el LDL subió en torno a 0,4 mmol/L.',
         en: 'The ketogenic diet was the most harmful: LDL rose by about 0.4 mmol/L.',
       },
-      {
-        es: 'El modelo reproduce el ensayo real Medi-RIVAGE con un error relativo inferior al 2 %.',
-        en: 'The model reproduces the real Medi-RIVAGE trial with a relative error below 2%.',
-      },
     ],
-    // Datos de results/mape.tex del repositorio.
-    validation: {
-      caption: {
-        es: 'Colesterol total (mmol/L): ensayo Medi-RIVAGE frente a la simulación',
-        en: 'Total cholesterol (mmol/L): Medi-RIVAGE trial vs. simulation',
-      },
-      columns: {
-        phase: { es: 'Dieta y momento', en: 'Diet and time point' },
-        study: { es: 'Ensayo', en: 'Trial' },
-        simulation: { es: 'Simulación', en: 'Simulation' },
-        error: { es: 'Error relativo', en: 'Relative error' },
-      },
-      rows: [
-        { label: { es: 'Mediterránea, inicio', en: 'Mediterranean, start' }, study: 6.6, simulation: 6.6, error: 0.02 },
-        { label: { es: 'Mediterránea, 3 meses', en: 'Mediterranean, 3 months' }, study: 6.2, simulation: 6.26, error: 1.05 },
-        { label: { es: 'Baja en grasas, inicio', en: 'Low-fat, start' }, study: 6.4, simulation: 6.4, error: 0.02 },
-        { label: { es: 'Baja en grasas, 3 meses', en: 'Low-fat, 3 months' }, study: 6.1, simulation: 6.09, error: 0.18 },
-      ],
-    },
+    // Cada `term` que aparezca en el caso de estudio se convierte en enlace.
+    references: [{ term: 'Medi-RIVAGE', url: 'https://doi.org/10.1093/ajcn/82.5.964' }],
     stack: ['Python', 'Mesa', 'Pandas', 'NumPy', 'Seaborn'],
     links: {
       repo: 'https://github.com/alexxgonzalezz/TFG_CardiovascularABM',

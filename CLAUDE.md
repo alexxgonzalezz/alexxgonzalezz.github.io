@@ -49,10 +49,10 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
 ## Design rules
 
 - The amber `--accent` marks **state only**: active nav item, focus ring and copy confirmation. Don't use it as decoration. Chart series use the `--series-*` tokens in fixed order.
-- Typography is a single family, Archivo (Google Fonts), and its width axis encodes hierarchy:
+- Typography is Archivo (Google Fonts), whose width axis encodes hierarchy. The one exception is `--font-mono` (IBM Plex Mono), only for technology categories and tags:
   - `--wdth-wide` for identity and headings.
   - Normal width for reading.
-  - `--wdth-narrow` for tools and data.
+  - `--wdth-narrow` for data.
 - Text is sentence case: no all-caps labels or eyebrows. Content is left-aligned.
 - Use numbered markers only for real sequences (the TFG pipeline).
 - Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects, plus the snow and lights of the holiday mode, which the visitor turns on (off by default). Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.

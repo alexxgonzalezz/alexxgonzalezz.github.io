@@ -31,6 +31,12 @@ const STROKE_ICONS = {
   snowflake: (
     <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
   ),
+  calendar: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+    </>
+  ),
   chevronDown: <path d="M6 9.5l6 6 6-6" />,
   expand: <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />,
   collapse: <path d="M8 5l4 4 4-4M8 19l4-4 4 4" />,
