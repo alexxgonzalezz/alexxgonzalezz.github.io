@@ -18,7 +18,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
 ## Architecture
 
 - **Content is data, UI is components.** Everything a visitor reads lives in `src/data/`:
-  - `site.js`: name, email, links, CV path.
+  - `site.js`: name, email, links, CV path per language.
   - `stack.js`: technologies, their category and docs URL.
   - `experience.js`: jobs shown in the Experience accordion.
   - `projects.js`: projects (including chart data) plus the "upcoming" notice.
@@ -55,7 +55,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - `--wdth-narrow` for data.
 - Text is sentence case: no all-caps labels or eyebrows. Content is left-aligned.
 - Use numbered markers only for real sequences (the TFG pipeline).
-- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects, plus the snow and lights of the holiday mode, which the visitor turns on (off by default). Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
+- Motion: the only non-triggered animations are the technology strips and the blinking dot under Projects, plus the snow and lights of the holiday mode, on by default, which the visitor can turn off. Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
 
 ## Lint rules worth knowing
 

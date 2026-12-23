@@ -1,22 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-// Modo navideño, desactivado por defecto y recordado en este navegador.
+const KEY = 'festive-mode'
+
+// Modo navideño, activado por defecto. Solo se guarda si el visitante lo cambia.
 export function useFestive() {
   const [festive, setFestive] = useState(() => {
     try {
-      return localStorage.getItem('festive') === 'on'
+      return localStorage.getItem(KEY) !== 'off'
     } catch {
-      return false
+      return true
     }
   })
 
-  useEffect(() => {
+  const toggle = () => {
+    setFestive(!festive)
     try {
-      localStorage.setItem('festive', festive ? 'on' : 'off')
+      localStorage.setItem(KEY, festive ? 'off' : 'on')
     } catch {
       // Sin almacenamiento, la elección dura lo que la visita.
     }
-  }, [festive])
+  }
 
-  return [festive, () => setFestive((value) => !value)]
+  return [festive, toggle]
 }

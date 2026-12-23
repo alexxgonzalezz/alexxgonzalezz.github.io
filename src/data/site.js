@@ -17,5 +17,9 @@ export const site = {
   photo: '/photos/foto-traje.jpeg',
   location: 'Madrid',
 
-  cv: '/cv/alejandro-gonzalez-carrasco-cv.pdf',
+  // Un CV por idioma, en public/cv/.
+  cv: {
+    es: '/cv/cv-alejandro-gonzalez-carrasco-es.pdf',
+    en: '/cv/cv-alejandro-gonzalez-carrasco-en.pdf',
+  },
 }

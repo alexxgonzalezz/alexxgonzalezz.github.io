@@ -6,7 +6,7 @@ import { Section } from '../../ui/Section/Section.jsx'
 import styles from './Contact.module.css'
 
 export function Contact() {
-  const { t } = useLanguage()
+  const { t, pick } = useLanguage()
   const { status, copy } = useCopyToClipboard()
   const copied = status === 'copied'
 
@@ -32,7 +32,7 @@ export function Contact() {
       </p>
 
       <div className={styles.links}>
-        <Button href={site.cv} icon="download" download>
+        <Button href={pick(site.cv)} icon="download" download>
           {t.contact.cv}
         </Button>
         <Button href={site.links.github} variant="text" icon="github" external>
