@@ -7,7 +7,7 @@ export const es = {
   nav: {
     label: 'Navegación principal',
     home: 'Inicio',
-    stack: 'Stack',
+    stack: 'Stack tecnológico',
     projects: 'Proyectos',
     about: 'Sobre mí',
     contact: 'Contacto',
@@ -27,11 +27,10 @@ export const es = {
   },
 
   stack: {
-    title: 'Mi stack',
-    intro: 'Cómo encajan las herramientas que uso a diario. Elige una capa para ver para qué uso cada una.',
-    diagramLabel: 'Capas del stack',
-    learning: 'Aprendiendo',
-    tools: 'herramientas',
+    title: 'Tecnologías con las que trabajo cada día',
+    intro: 'Lo que uso para mover, transformar y almacenar datos, y para enseñar el resultado.',
+    hintPause: 'Pasa el cursor sobre la cinta para pausarla.',
+    hintDocs: 'Pulsa una tecnología para abrir su documentación.',
   },
 
   projects: {

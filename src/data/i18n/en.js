@@ -7,7 +7,7 @@ export const en = {
   nav: {
     label: 'Main navigation',
     home: 'Home',
-    stack: 'Stack',
+    stack: 'Tech stack',
     projects: 'Projects',
     about: 'About',
     contact: 'Contact',
@@ -27,11 +27,10 @@ export const en = {
   },
 
   stack: {
-    title: 'My stack',
-    intro: 'How the tools I use every day fit together. Pick a layer to see what I use each one for.',
-    diagramLabel: 'Stack layers',
-    learning: 'Learning',
-    tools: 'tools',
+    title: 'Technologies I work with every day',
+    intro: 'What I use to move, transform and store data, and to show the result.',
+    hintPause: 'Hover over the strip to pause it.',
+    hintDocs: 'Select a technology to open its documentation.',
   },
 
   projects: {

@@ -1,4 +1,4 @@
-// Mapa curado de logos (simple-icons, monocromos). Los imports nombrados
+// Mapa curado de logos (simple-icons: trazado y color de marca). Los imports nombrados
 // permiten que Vite incluya solo estos iconos en el bundle.
 import {
   siApacheairflow,
@@ -21,23 +21,23 @@ import {
 } from 'simple-icons'
 
 export const brandIcons = {
-  python: siPython.path,
-  bash: siGnubash.path,
-  spark: siApachespark.path,
-  kafka: siApachekafka.path,
-  airflow: siApacheairflow.path,
-  postgresql: siPostgresql.path,
-  mysql: siMysql.path,
-  mongodb: siMongodb.path,
-  docker: siDocker.path,
-  kubernetes: siKubernetes.path,
-  linux: siLinux.path,
-  git: siGit.path,
-  github: siGithub.path,
-  react: siReact.path,
-  javascript: siJavascript.path,
-  html: siHtml5.path,
-  css: siCss.path,
+  python: siPython,
+  bash: siGnubash,
+  spark: siApachespark,
+  kafka: { path: siApachekafka.path },
+  airflow: siApacheairflow,
+  postgresql: siPostgresql,
+  mysql: siMysql,
+  mongodb: siMongodb,
+  docker: siDocker,
+  kubernetes: siKubernetes,
+  linux: siLinux,
+  git: siGit,
+  github: { path: siGithub.path },
+  react: siReact,
+  javascript: siJavascript,
+  html: siHtml5,
+  css: siCss,
 }
 
 // Glifos neutros para lo que no tiene logo en simple-icons.
@@ -49,7 +49,7 @@ export const fallbackIcons = {
   },
   // Barras de un cuadro de mando.
   powerbi: {
-    stroke: false,
+    hex: 'F2C811',
     path: 'M3 13h4.5v8H3zM9.75 8h4.5v13h-4.5zM16.5 3H21v18h-4.5z',
   },
 }

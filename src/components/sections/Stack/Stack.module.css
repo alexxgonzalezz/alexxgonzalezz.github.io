@@ -1,0 +1,13 @@
+.hint {
+  margin-top: calc(-1 * var(--s-6));
+  margin-bottom: var(--s-6);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+/* Sin cursor no hay pausa al pasar por encima; con la cinta quieta tampoco aplica. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .hintPause {
+    display: none;
+  }
+}

@@ -2,8 +2,9 @@ import { Container } from '../Container/Container.jsx'
 import styles from './Section.module.css'
 
 // Envoltorio común de las secciones: id ancla, título h2 y entradilla opcional.
+// `bleed` se pinta a todo el ancho, fuera del contenedor.
 // El espaciado vertical entre secciones vive solo aquí.
-export function Section({ id, title, intro, children }) {
+export function Section({ id, title, intro, bleed, children }) {
   const headingId = `${id}-title`
   return (
     <section id={id} className={styles.section} aria-labelledby={headingId}>
@@ -16,6 +17,7 @@ export function Section({ id, title, intro, children }) {
         </header>
         {children}
       </Container>
+      {bleed}
     </section>
   )
 }

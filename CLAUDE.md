@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Personal portfolio of Alejandro González Carrasco (data engineer). Single page, bilingual (ES default / EN), dark theme default with a light option. React 19 + Vite 8, plain JavaScript, CSS Modules, no UI or i18n libraries. The only runtime dependency besides React is `simple-icons` (monochrome tech logos).
+Personal portfolio of Alejandro González Carrasco (data engineer). Single page, bilingual (ES default / EN), dark theme default with a light option. React 19 + Vite 8, plain JavaScript, CSS Modules, no UI or i18n libraries. The only runtime dependency besides React is `simple-icons` (tech logos).
 
 ## Commands
 
@@ -19,7 +19,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
 
 - **Content is data, UI is components.** Everything a visitor reads lives in `src/data/`:
   - `site.js`: name, email, links, CV path.
-  - `stack.js`: diagram layers, tools and edges.
+  - `stack.js`: technologies, their category and docs URL.
   - `projects.js`: projects plus the "upcoming" row.
   - `about.js`: About text and work process.
   - `navigation.js`: section ids for the nav.
@@ -36,27 +36,24 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
   - All colours are CSS variables in `src/styles/tokens.css` (`:root` = dark, `[data-theme='light']` overrides). Use tokens, never raw colours.
 - **Contexts are split** into `XContext.js` (createContext), `XProvider.jsx` and `hooks/useX.js` because of the `react/only-export-components` lint rule.
 - **Sections** wrap their content in `ui/Section`, which owns the anchor id, the `h2` and the vertical spacing between sections. Don't add section padding elsewhere.
-- **Stack diagram** (`components/sections/Stack/`):
-  - It is a CSS Grid. Each layer is placed via `[data-layer='…']` rules in `StackDiagram.module.css`, so a new layer in `stack.js` also needs a grid position there, for both desktop and mobile.
-  - Connectors are absolutely positioned segments inside grid cells, defined in `StackDiagram.jsx`. A segment highlights when any of its `edges` (`'from>to'`) touches the selected layer.
-  - On mobile the detail panel moves under the selected layer through `[data-selected]` rules.
+- **Stack strip** (`components/sections/Stack/TechMarquee`): an endless CSS marquee of the `tools` in `stack.js`, each linking to its official docs. It pauses on hover, and turns into a static wrapped grid on keyboard focus or `prefers-reduced-motion`. It is rendered full width through the `bleed` prop of `ui/Section`.
 - **Projects:**
   - The first project with `featured: true` renders as a case study (`FeaturedProject`); the rest render as rows (`ProjectList`).
   - Optional fields (`pipeline`, `validation`, `outcome`, `year`, `links.demo`) render only when present.
 - **Icons:**
   - UI icons are hand-written SVGs in `ui/Icon`.
-  - Tech logos go through `ui/TechIcon/icons.js`, a curated map of named `simple-icons` imports (keep them named so tree-shaking works). Brands missing from simple-icons (SQL, Power BI, LinkedIn) use custom glyphs.
+  - Tech logos (in brand colour) go through `ui/TechIcon/icons.js`, a curated map of named `simple-icons` imports (keep them named so tree-shaking works). Brands missing from simple-icons (SQL, Power BI, LinkedIn) use custom glyphs.
 
 ## Design rules
 
-- The amber `--accent` marks **state only**: active nav item, selected node, "learning" status, focus ring and copy confirmation. Don't use it as decoration.
+- The amber `--accent` marks **state only**: active nav item, "learning" status, focus ring and copy confirmation. Don't use it as decoration.
 - Typography is a single family, Archivo (Google Fonts), and its width axis encodes hierarchy:
   - `--wdth-wide` for identity and headings.
   - Normal width for reading.
   - `--wdth-narrow` for tools and data.
 - Text is sentence case: no all-caps labels or eyebrows. Content is left-aligned.
 - Use numbered markers only for real sequences (TFG pipeline, work process).
-- Motion: the only non-triggered animation is the one-time connector draw-in. Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
+- Motion: the only non-triggered animation is the technology strip. Everything else responds to user actions. `prefers-reduced-motion` is respected globally in `base.css`.
 
 ## Lint rules worth knowing
 
