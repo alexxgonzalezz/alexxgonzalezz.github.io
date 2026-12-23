@@ -11,8 +11,6 @@ export const en = {
     experience: 'Experience',
     projects: 'Projects',
     contact: 'Contact',
-    cv: 'CV',
-    cvLabel: 'Download CV as PDF',
     language: 'Language',
     themeToLight: 'Switch to light mode',
     themeToDark: 'Switch to dark mode',

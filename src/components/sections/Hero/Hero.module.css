@@ -22,7 +22,6 @@
 }
 
 .frame {
-  position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: var(--r-node);
@@ -33,41 +32,6 @@
   height: 100%;
   object-fit: cover;
   object-position: 48% center;
-}
-
-.location {
-  position: absolute;
-  right: var(--s-3);
-  bottom: var(--s-3);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  padding: var(--s-1) var(--s-3);
-  border-radius: var(--r-control);
-  background: var(--nav-bg);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  backdrop-filter: blur(8px);
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  margin-bottom: var(--s-6);
-  padding: var(--s-2) var(--s-4);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-}
-
-.dot {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 .name {
@@ -83,9 +47,22 @@
 }
 
 .role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
   margin-top: var(--s-4);
   font-size: var(--fs-lg);
   font-weight: 500;
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--muted);
+  font-size: var(--fs-base);
+  font-weight: 400;
 }
 
 .lead {

@@ -11,8 +11,6 @@ export const es = {
     experience: 'Experiencia',
     projects: 'Proyectos',
     contact: 'Contacto',
-    cv: 'CV',
-    cvLabel: 'Descargar CV en PDF',
     language: 'Idioma',
     themeToLight: 'Cambiar a modo claro',
     themeToDark: 'Cambiar a modo oscuro',

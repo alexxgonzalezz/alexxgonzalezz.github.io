@@ -17,7 +17,6 @@ export function TechMarquee() {
         <li key={tool.name}>
           <a
             className={styles.card}
-            data-learning={tool.learning || undefined}
             href={pick(tool.docs)}
             target="_blank"
             rel="noopener noreferrer"

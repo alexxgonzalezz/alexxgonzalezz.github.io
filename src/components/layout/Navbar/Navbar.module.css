@@ -142,22 +142,6 @@
   background: var(--surface);
 }
 
-.cv {
-  display: inline-flex;
-  align-items: center;
-  height: 2.25rem;
-  padding: 0 var(--s-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-control);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.cv:hover {
-  border-color: var(--text);
-}
-
 .menuButton {
   display: none;
 }

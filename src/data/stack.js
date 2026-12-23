@@ -2,7 +2,6 @@
 //
 // `icon` apunta a src/components/ui/TechIcon/icons.js.
 // `docs` es la documentación oficial: una URL, o { es, en } si existe traducida.
-// `learning: true` la marca como «aprendiendo» (borde discontinuo).
 
 const category = {
   language: { es: 'Lenguaje', en: 'Language' },
@@ -142,7 +141,6 @@ export const tools = [
     name: 'Power BI',
     icon: 'powerbi',
     category: category.bi,
-    learning: true,
     docs: {
       es: 'https://learn.microsoft.com/es-es/power-bi/',
       en: 'https://learn.microsoft.com/en-us/power-bi/',

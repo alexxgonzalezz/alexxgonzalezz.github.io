@@ -59,11 +59,6 @@
   border-color: var(--text);
 }
 
-.card[data-learning] {
-  border-style: dashed;
-  border-color: var(--line-strong);
-}
-
 .tile {
   display: grid;
   place-items: center;

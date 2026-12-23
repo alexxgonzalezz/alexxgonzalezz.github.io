@@ -104,10 +104,6 @@ export function Navbar() {
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
 
-          <a className={styles.cv} href={site.cv} download aria-label={t.nav.cvLabel}>
-            {t.nav.cv}
-          </a>
-
           <button
             type="button"
             className={`${styles.iconButton} ${styles.menuButton}`}

@@ -21,24 +21,21 @@ export function Hero() {
               height="460"
               fetchPriority="high"
             />
-            <figcaption className={styles.location}>
-              <Icon name="pin" size={14} />
-              {pick(site.location)}
-            </figcaption>
           </div>
         </figure>
 
         <div>
-          <p className={styles.status}>
-            <span className={styles.dot} aria-hidden="true" />
-            {pick(site.status)}
-          </p>
-
           <h1 id="inicio-title" className={styles.name}>
             <span className={styles.line}>{site.firstName}</span>{' '}
             <span className={styles.line}>{site.lastName}</span>
           </h1>
-          <p className={styles.role}>{pick(site.role)}</p>
+          <p className={styles.role}>
+            {pick(site.role)}
+            <span className={styles.location}>
+              <Icon name="pin" size={16} />
+              {pick(site.location)}
+            </span>
+          </p>
 
           <p className={styles.lead}>{t.hero.lead}</p>
 

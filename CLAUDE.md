@@ -46,7 +46,7 @@ There is no test runner. Verify changes with `npm run lint` and `npm run build`.
 
 ## Design rules
 
-- The amber `--accent` marks **state only**: active nav item, current-job status, focus ring and copy confirmation. Don't use it as decoration. Chart series use the `--series-*` tokens in fixed order.
+- The amber `--accent` marks **state only**: active nav item, focus ring and copy confirmation. Don't use it as decoration. Chart series use the `--series-*` tokens in fixed order.
 - Typography is a single family, Archivo (Google Fonts), and its width axis encodes hierarchy:
   - `--wdth-wide` for identity and headings.
   - Normal width for reading.

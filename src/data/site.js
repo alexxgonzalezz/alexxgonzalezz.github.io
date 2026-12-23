@@ -18,9 +18,4 @@ export const site = {
   location: 'Madrid',
 
   cv: '/cv/alejandro-gonzalez-carrasco-cv.pdf',
-
-  status: {
-    es: 'Ahora: trabajando para Telefónica Tech',
-    en: 'Now: working for Telefónica Tech',
-  },
 }
